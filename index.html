@@ -9,7 +9,8 @@
   <link rel="icon" href="assets/notebook.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <style>
-    .schedule-table col:first-child { width: 7.5rem; }
+    .schedule-table col:first-child { width: clamp(6.8rem, 27vw, 7.5rem); }
+    .schedule-table tbody td:first-child { white-space: nowrap; }
   </style>
 </head>
 <body id="top">
@@ -32,7 +33,7 @@
       </div>
     </section>
 
-    <div class="shell section home-grid">
+    <div class="shell section home-layout">
       <section id="schedule" aria-labelledby="schedule-title">
         <h2 id="schedule-title">Пример расписания</h2>
         <figure class="schedule-figure">
@@ -40,7 +41,10 @@
             <img src="assets/schedule.jpg" width="683" height="1280"
                  alt="Расписание лекций и семинаров во вторник, 8 декабря, на Таллинской улице, 34">
           </a>
-          <figcaption>Таллинская улица, 34</figcaption>
+          <figcaption>
+            <time datetime="12-08" style="font-style: italic">8 декабря</time>
+            Таллинская улица, 34
+          </figcaption>
         </figure>
 
         <!-- Текстовая версия помогает читать расписание с небольшого экрана. -->
@@ -89,7 +93,10 @@
 
         <section aria-labelledby="classes-title">
           <h3 id="classes-title">Как проходят пары</h3>
-          <p>На лекциях студенты знакомятся с теорией. На семинарах они разбирают задачи, задают вопросы и обсуждают решения с группой.</p>
+          <ul class="classes-list">
+            <li>На лекциях студенты знакомятся с теорией.</li>
+            <li>На семинарах они разбирают задачи, задают вопросы и обсуждают решения с группой.</li>
+          </ul>
         </section>
 
         <section aria-labelledby="web-title">
@@ -102,7 +109,7 @@
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <a href="./index.html#top">К началу</a>
+      <a class="back-to-top" href="./index.html#top">К началу</a>
       <a href="./feedback.html">Обратная связь</a>
     </div>
   </footer>

@@ -8,6 +8,10 @@
   <title>Обратная связь · Я — студент ВШЭ</title>
   <link rel="icon" href="assets/notebook.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    #message { min-height: 8rem; }
+    #message-count { letter-spacing: 0.02em; }
+  </style>
   <script src="site.js" defer></script>
 </head>
 <body>
@@ -87,7 +91,7 @@
               <label for="message">Текст сообщения *</label>
               <textarea id="message" name="message" rows="5" maxlength="500" required
                         aria-describedby="message-count" placeholder="Например, как проходят семинары?"></textarea>
-              <output id="message-count" for="message" aria-live="off">0 из 500</output>
+              <output id="message-count" for="message" aria-live="off" style="font-variant-numeric: tabular-nums">0 из 500</output>
             </div>
           </fieldset>
 
