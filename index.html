@@ -7,7 +7,12 @@
   <base target="_self">
   <title>Я — студент ВШЭ</title>
   <link rel="icon" href="assets/notebook.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
   <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
+  <script src="site.js" defer></script>
   <style>
     .schedule-table col:first-child { width: clamp(6.8rem, 27vw, 7.5rem); }
     .schedule-table tbody td:first-child { white-space: nowrap; }
@@ -20,6 +25,8 @@
       <ul class="site-nav">
         <li><a href="./index.html" aria-current="page">Главная</a></li>
         <li><a href="./index.html#schedule">Расписание</a></li>
+        <li><a href="./index.html#map">Карта</a></li>
+        <li><a href="./index.html#chat">Чат</a></li>
         <li><a href="./feedback.html">Обратная связь</a></li>
       </ul>
     </nav>
@@ -104,6 +111,40 @@
           <p>На курсе студенты изучают, как браузер получает страницу и как HTML задаёт её структуру. На практике они связывают страницы ссылками и добавляют формы.</p>
         </section>
       </article>
+    </div>
+    <div class="shell section campus-chat">
+      <section id="map" aria-labelledby="map-title">
+        <h2 id="map-title">Карта кампуса</h2>
+        <div id="campus-map" role="region" aria-label="Интерактивная карта корпуса МИЭМ" hidden></div>
+        <div class="map-address">
+          <p>Москва, Таллинская улица, 34</p>
+          <a href="https://www.openstreetmap.org/way/237279482">Открыть в OpenStreetMap</a>
+        </div>
+        <p id="map-status" role="status"></p>
+      </section>
+
+      <section id="chat" aria-labelledby="chat-title">
+        <h2 id="chat-title">Чат с автором</h2>
+        <p class="chat-note">Учебный чат. Сообщения остаются в этой вкладке.</p>
+        <div id="chat-messages" role="log" aria-label="Переписка" tabindex="0"></div>
+        <form id="chat-form">
+          <label for="chat-message">Сообщение</label>
+          <textarea id="chat-message" rows="2" maxlength="500" required></textarea>
+          <div class="chat-actions">
+            <button type="submit" class="button" disabled>Отправить</button>
+            <button id="record-voice" type="button" class="button button-plain" disabled>Записать</button>
+          </div>
+        </form>
+        <p id="voice-status" role="status"></p>
+        <div id="voice-draft" hidden>
+          <audio id="voice-preview" controls aria-label="Прослушать черновик записи"></audio>
+          <div class="chat-actions">
+            <button id="send-voice" type="button" class="button">Отправить голосовое</button>
+            <button id="delete-voice" type="button" class="button button-plain">Удалить запись</button>
+          </div>
+        </div>
+        <noscript><p>Для чата включите JavaScript.</p></noscript>
+      </section>
     </div>
   </main>
 

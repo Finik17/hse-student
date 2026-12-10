@@ -91,7 +91,7 @@ p { margin: 0; }
   justify-content: space-around;
   flex-flow: row wrap;
   gap: 0.15rem;
-  max-width: 32rem;
+  max-width: 38rem;
   min-height: 68px;
 }
 .site-nav > li { flex: 1 1 auto; text-align: center; }
@@ -273,6 +273,59 @@ dialog dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.2r
 dialog dt { color: var(--muted); }
 dialog dd { margin: 0; overflow-wrap: anywhere; }
 #preview-message { margin-bottom: 1.15rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.campus-chat {
+  display: flex;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  border-top: 1px solid var(--line);
+}
+.campus-chat > section { flex: 1 1 0; min-width: 0; }
+.campus-chat h2 { margin-bottom: 0.8rem; }
+#campus-map {
+  isolation: isolate;
+  height: 22rem;
+  background-color: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.map-address { margin-top: 0.6rem; }
+.chat-note, #voice-status, #map-status { color: var(--muted); font-size: 0.9rem; }
+#voice-status:not(:empty), #map-status:not(:empty) { margin-top: 0.5rem; }
+#chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 14rem;
+  overflow-y: auto;
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: white;
+}
+.chat-entry {
+  align-self: flex-start;
+  max-width: min(94%, 28rem);
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  background-color: var(--tint);
+  overflow-wrap: anywhere;
+}
+.chat-entry.own { align-self: flex-end; background-color: #e3ecf9; }
+.chat-sender { display: block; color: var(--muted); font-size: 0.8rem; }
+.chat-text { white-space: pre-wrap; }
+#chat audio { display: block; width: min(15rem, 100%); }
+.chat-entry:has(audio) { width: min(94%, 16.4rem); }
+#chat-form { display: grid; gap: 0.4rem; }
+#chat-message { min-height: 3.75rem; }
+.chat-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+#voice-draft { margin-top: 0.5rem; }
+#voice-draft .chat-actions { margin-top: 0.5rem; }
+
+@media (max-width: 850px) {
+  .campus-chat { flex-direction: column; }
+  .campus-chat > section { flex-basis: auto; }
+}
 
 @media (max-width: 700px) {
   .shell { width: calc(100% - 32px); }
